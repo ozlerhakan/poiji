@@ -118,24 +118,13 @@ public final class ReflectUtil {
     }
 
     /**
-     * Checks if a class is a record using reflection to maintain Java 11 compatibility.
-     * Records are only available in Java 16+, so this method will return false on earlier versions.
-     * 
+     * Checks if a class is a record.
+     *
      * @param type the class to check
      * @return true if the class is a record, false otherwise
      */
     public static boolean isRecord(Class<?> type) {
-        try {
-            // Use reflection to call isRecord() method to maintain Java 11 compatibility
-            Method isRecordMethod = Class.class.getMethod("isRecord");
-            return (Boolean) isRecordMethod.invoke(type);
-        } catch (NoSuchMethodException e) {
-            // isRecord() method doesn't exist, we're running on Java < 16
-            return false;
-        } catch (IllegalAccessException | java.lang.reflect.InvocationTargetException e) {
-            // Should not happen for a public method, but handle gracefully
-            return false;
-        }
+        return type.isRecord();
     }
 
     /**
