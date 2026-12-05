@@ -7,7 +7,7 @@
 
     <groupId>com.github.ozlerhakan</groupId>
     <artifactId>poiji</artifactId>
-    <version>5.4.0</version>
+    <version>6.0.0</version>
     <packaging>jar</packaging>
 
     <name>poiji</name>
@@ -47,16 +47,16 @@
     </issueManagement>
 
     <properties>
-        <apache.poi.version>5.5.1</apache.poi.version>
+        <apache.poi.version>6.0.0</apache.poi.version>
         <junit.version>4.13.2</junit.version>
         <project.build.resourceEncoding>UTF-8</project.build.resourceEncoding>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <maven-release-plugin.version>3.0.1</maven-release-plugin.version>
         <maven-enforcer-plugin.version>3.4.1</maven-enforcer-plugin.version>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
-        <java.version>11</java.version>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <java.version>17</java.version>
     </properties>
 
     <dependencies>
@@ -87,7 +87,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <release>11</release>
+                    <release>17</release>
                 </configuration>
             </plugin>
 
@@ -207,54 +207,6 @@
                                 </goals>
                                 <configuration>
                                     <release>17</release>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-        <profile>
-            <id>java11</id>
-            <activation>
-                <jdk>(,17)</jdk>
-            </activation>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-compiler-plugin</artifactId>
-                        <version>3.13.0</version>
-                        <executions>
-                            <execution>
-                                <id>default-testCompile</id>
-                                <phase>test-compile</phase>
-                                <goals>
-                                    <goal>testCompile</goal>
-                                </goals>
-                                <configuration>
-                                    <release>11</release>
-                                    <testExcludes>
-                                        <exclude
-                                        >**/model/byid/CalculationRecord.java</exclude>
-                                        <exclude
-                                        >**/model/byid/ClassesRecord.java</exclude>
-                                        <exclude
-                                        >**/model/byname/EmployeeRecord.java</exclude>
-                                        <exclude
-                                        >**/model/byname/PersonRecord.java</exclude>
-                                        <exclude
-                                        >**/model/byid/PersonWithGapsRecord.java</exclude>
-                                        <exclude
-                                        >**/model/byname/OrgWithUnknownCellsRecord.java</exclude>
-                                        <exclude
-                                        >**/model/AlbumRecord.java</exclude>
-                                        <exclude
-                                        >**/RecordDeserializationTest.java</exclude>
-                                        <exclude
-                                        >**/util/ReflectUtilRecordEdgeCaseTest.java</exclude>
-                                        <exclude>**/ProcessEmptyCellRecordsTest.java</exclude>
-                                    </testExcludes>
                                 </configuration>
                             </execution>
                         </executions>
