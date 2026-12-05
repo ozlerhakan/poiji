@@ -13,10 +13,10 @@ import com.poiji.option.PoijiOptions;
 import com.poiji.util.AnnotationUtil;
 import com.poiji.util.ReflectUtil;
 import org.apache.commons.collections4.MultiValuedMap;
+import org.apache.poi.ss.usermodel.Comment;
 import org.apache.poi.ss.util.CellAddress;
 import org.apache.poi.util.StringUtil;
 import org.apache.poi.xssf.eventusermodel.XSSFSheetXMLHandler.SheetContentsHandler;
-import org.apache.poi.xssf.usermodel.XSSFComment;
 
 import java.lang.reflect.Field;
 import java.util.HashMap;
@@ -328,7 +328,7 @@ final class PoijiHandler<T> implements SheetContentsHandler {
     }
 
     @Override
-    public void cell(String cellReference, String formattedValue, XSSFComment comment) {
+    public void cell(String cellReference, String formattedValue, Comment comment) {
         if (cellReference == null) {
             // TODO hidden log required; a cell reference could return null
             return;
