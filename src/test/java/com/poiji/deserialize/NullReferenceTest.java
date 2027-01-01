@@ -11,19 +11,18 @@ import java.util.List;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
 
 public class NullReferenceTest {
 
     @Test
-    public void shouldReturnEmptyWhenCellReferenceNull() {
+    public void shouldReadNumberWithDefaultStyle() {
         PoijiOptions options = PoijiOptions.PoijiOptionsBuilder.settings().disableXLSXNumberCellFormat().build();
 
         List<AutoImport> result = Poiji.fromExcel(new File("src/test/resources/autos2.xlsx"), AutoImport.class, options);
 
         assertNotNull(result);
         assertThat(result.size(), is(20));
-        assertNull(result.get(0).getPmercado());
+        assertThat(result.get(0).getPmercado(), is(999965925d));
 
     }
 }
