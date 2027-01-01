@@ -2,6 +2,7 @@ package com.poiji.bind.mapping;
 
 import com.poiji.option.PoijiOptions;
 import org.apache.poi.ss.usermodel.DataFormatter;
+import org.apache.poi.ss.usermodel.DateUtil;
 import org.apache.poi.ss.util.CellAddress;
 import org.apache.poi.xssf.eventusermodel.XSSFSheetXMLHandler;
 import org.apache.poi.xssf.model.Comments;
@@ -56,9 +57,8 @@ class XSSFSheetXMLPoijiHandler extends XSSFSheetXMLHandler {
                         cellStyleStr != null) {
                     int styleIndex = Integer.parseInt(cellStyleStr);
 
-                    if (poijiOptions.isDisableXLSXNumberCellFormat() &&
-                            attributes2.getLength() > styleIndex) {
-                        attributes2.removeAttribute(styleIndex);
+                    if (poijiOptions.isDisableXLSXNumberCellFormat() && !isDateStyle(styleIndex)) {
+                        attributes2.removeAttribute(attributes2.getIndex("s"));
                     }
                 }
             }
@@ -96,6 +96,14 @@ class XSSFSheetXMLPoijiHandler extends XSSFSheetXMLHandler {
             }
 
         }
+    }
+
+    private boolean isDateStyle(int styleIndex) {
+        if (stylesTable == null) {
+            return false;
+        }
+        XSSFCellStyle style = stylesTable.getStyleAt(styleIndex);
+        return style != null && DateUtil.isADateFormat(style.getDataFormat(), style.getDataFormatString());
     }
 
     @Override
